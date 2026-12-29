@@ -16,7 +16,9 @@ EXPOSE 42069
 # Debug
 EXPOSE 42070
 
-ADD . .
+# Only what the runner needs: tenants can read everything in here, and a CI
+# checkout's .git/config holds a GitHub token.
+COPY package.json pnpm-lock.yaml index.js ./
 
 RUN corepack pnpm install
 
